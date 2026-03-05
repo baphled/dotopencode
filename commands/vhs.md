@@ -1,6 +1,6 @@
 ---
 description: Terminal recording - generate VHS tapes for evidence, demos, and documentation
-agent: vhs-director
+agent: VHS-Director
 ---
 
 # Terminal Recording (VHS)

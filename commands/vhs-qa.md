@@ -1,6 +1,6 @@
 ---
 description: Generate VHS tape for QA validation - demonstrate test scenarios and edge cases
-agent: vhs-director
+agent: VHS-Director
 ---
 
 # VHS QA Validation

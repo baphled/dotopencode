@@ -1,6 +1,6 @@
 ---
 description: Generate VHS tape for documentation - create feature demos and tutorials
-agent: vhs-director
+agent: VHS-Director
 ---
 
 # VHS Documentation Demo

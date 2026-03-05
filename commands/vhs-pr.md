@@ -1,6 +1,6 @@
 ---
 description: Generate VHS tape for PR evidence - demonstrate changes visually
-agent: vhs-director
+agent: VHS-Director
 ---
 
 # VHS PR Evidence

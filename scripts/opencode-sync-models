@@ -72,8 +72,54 @@ FORCE=false
 JSON_OUTPUT=false
 NOTIFY=false
 
+show_help() {
+  cat <<'HELP'
+opencode-sync-models - Synchronise OpenCode models with Obsidian vault
+
+USAGE:
+  opencode-sync-models [OPTIONS]
+
+OPTIONS:
+  --diff-only     Show differences without updating docs (default)
+  --apply         Apply updates to Obsidian vault (requires confirmation)
+  --force         Apply updates without confirmation
+  --json          Output machine-readable JSON diff
+  --notify        Send desktop notification on completion
+  --help          Show this help message
+
+EXIT CODES:
+  0 - Success, no changes needed
+  1 - Error occurred
+  2 - Changes detected (diff-only mode)
+  3 - Changes applied successfully
+
+EXAMPLES:
+  # Check for changes
+  opencode-sync-models
+
+  # Review changes as JSON
+  opencode-sync-models --json | jq '.summary'
+
+  # Apply changes with confirmation
+  opencode-sync-models --apply
+
+  # Automated sync (CI/scheduled)
+  opencode-sync-models --force --notify
+
+FILES:
+  ~/.cache/opencode/models-list.json    - Current model state
+  ~/.cache/opencode/models-diff.json    - Latest diff (for agents)
+  ~/vaults/baphled/3. Resources/Tech/AI-Models/OpenCode-Models.md
+
+HELP
+}
+
 while [[ $# -gt 0 ]]; do
   case "$1" in
+    --help|-h)
+      show_help
+      exit 0
+      ;;
     --diff-only)
       DIFF_ONLY=true
       shift
@@ -97,6 +143,7 @@ while [[ $# -gt 0 ]]; do
       ;;
     *)
       log_error "Unknown option: $1"
+      echo "Run 'opencode-sync-models --help' for usage information." >&2
       exit 1
       ;;
   esac
