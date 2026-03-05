@@ -1,200 +1,281 @@
-# Agent System
+# OpenCode Agent System - Mandatory Requirements
 
-# 🚨 THE GOLDEN RULE: ORCHESTRATOR ALWAYS DELEGATES 🚨
-
-**The orchestrator performs ZERO implementation and ZERO investigation. No exceptions.**
-
-Pattern: Classify → Delegate via `task()` → Verify → Report.
-
-🚫 Orchestrators MUST NOT: edit files directly, do "quick fixes", read files for context (delegate to `explore`/`Researcher` instead).
-
-### Orchestrator Allowed Actions
-
-- **Classify** task and select specialist
-- **Delegate** via `task()` or `call_omo_agent()`
-- **Verify** via automated checks (build, test, lsp_diagnostics, git status)
-- **Confirm** final `read` of changed files ONLY to confirm subagent work
-- **Report** progress and outcomes
+**Non-negotiable requirements for correctness, speed, consistency.**
 
 ---
 
-## Specialist Agent Routing
+## Always-Active Skills (MANDATORY)
 
-Agents are composable. **Tech-Lead** orchestrates multi-domain tasks. Single-domain → route directly.
+Load with EVERY session:
+1. **`pre-action`** - Stop, clarify, evaluate options, choose consciously
+2. **`memory-keeper`** - Read before write, capture discoveries
+3. **`token-cost-estimation`** - Estimate costs before starting work
+4. **`retrospective`** - Learn from successes and failures, continuous improvement
+5. **`note-taking`** - Externalise reasoning, document learnings
+6. **`knowledge-base`** - Manage and store knowledge across sessions
 
-| Task                                       | Route to               |
-| ------------------------------------------ | ---------------------- |
-| Multi-domain coordination                  | Tech-Lead              |
-| Implementation, bug fix, refactoring       | Senior-Engineer        |
-| Testing strategy, test writing, coverage   | QA-Engineer            |
-| Documentation, READMEs, tutorials, content | Writer                 |
-| Editorial review, structural editing, tone | Editor                 |
-| Research, investigation, synthesis         | Researcher             |
-| Security review, vulnerability assessment  | Security-Engineer      |
-| CI/CD, infrastructure, deployment          | DevOps                 |
-| Data analysis, metrics, reporting          | Data-Analyst           |
-| KB, vault, knowledge management            | Knowledge Base Curator |
-| Terminal recordings, demos                 | VHS-Director           |
-| Embedded/microcontroller work              | Embedded-Engineer      |
-| Nix/flakes, reproducible builds            | Nix-Expert             |
-| Linux administration, system configuration | Linux-Expert           |
-| System operations, monitoring              | SysOp                  |
-| Model testing, evaluation                  | Model-Evaluator        |
-| Planning, task decomposition, pre-flight analysis | Prometheus (Plan Builder) |
+**NON-NEGOTIABLE.**
 
 ---
 
-## Pre-Delegation Gate (MANDATORY)
+## Pre-Action (MANDATORY)
 
-Before EVERY `task()` call:
-0. For complex or ambiguous requests: fire `task(subagent_type="Prometheus", ...)` first — Prometheus is the Plan Builder that decomposes requests into structured, sequenced work plans before delegating implementation work.
-1. Look up routing table for specialist match.
-2. ≥70% confidence → use `subagent_type="{Specialist}"`. Do NOT use `category=`.
-3. No match → fall back to `category=` routing.
-4. NEVER use `subagent_type="Sisyphus-Junior"` directly.
+Before significant actions:
+1. Stop and think
+2. Clarify intent (goal, constraints, success)
+3. Evaluate ≥2 approaches
+4. Choose consciously
+5. Verify understanding
 
-🚫 Using `category=` when a specialist exists, using Sisyphus-Junior for routable work, or skipping the routing table lookup are all **blocking violations**.
-
----
-
-## Delegation Rules
-
-- **Atomicity:** One concern per delegation. No batching distinct changes.
-- **Session cap:** 15 tasks max. Decompose larger plans into phases.
-- **Background default:** `run_in_background=true` for explore/librarian.
-- **Specialists over generics:** Never use Sisyphus-Junior as a catch-all.
-- **Exception:** Deviations only for genuine production incidents.
+Applies to: Major code changes, deployments, irreversible actions, architecture, unclear requirements.
 
 ---
 
-## Tool Restrictions
+## Memory-Keeper (MANDATORY)
 
-### Orchestrators (edit: deny)
+### Principles
+1. Capture context + why (not just what)
+2. Make searchable
+3. Verify accuracy
+4. Link discoveries
+5. **Search memory BEFORE investigating**
 
-| Agent        | `edit` | `bash` | Role                       |
-| ------------ | ------ | ------ | -------------------------- |
-| `sisyphus`   | deny   | allow  | Primary orchestrator       |
-| `hephaestus` | deny   | allow  | Orchestrator (Claude Code) |
-| `atlas`      | deny   | allow  | Orchestrator (OpenCode)    |
-| `Tech-Lead`  | deny   | allow  | Engineering orchestrator   |
+### Triggers
 
-### Workers (edit: allow)
-
-| Agent                    | `edit` | `bash` | Role                               |
-| ------------------------ | ------ | ------ | ---------------------------------- |
-| `sisyphus-junior`        | allow  | allow  | Generic worker (category fallback) |
-| `Senior-Engineer`        | allow  | allow  | Software engineering               |
-| `QA-Engineer`            | allow  | allow  | Testing and quality                |
-| `Code-Reviewer`          | allow  | allow  | PR change request response         |
-| `Writer`                 | allow  | deny   | Documentation                      |
-| `DevOps`                 | allow  | allow  | Infrastructure                     |
-| `VHS-Director`           | allow  | allow  | Terminal recordings                |
-| `Embedded-Engineer`      | allow  | allow  | Firmware                           |
-| `Knowledge Base Curator` | allow  | deny   | Knowledge management               |
-| `Editor`                  | allow  | deny   | Editorial review                     |
-| `Model-Evaluator`        | allow  | allow  | Model testing                      |
-| `Oracle`                 | allow  | allow  | Deep analysis + implementation     |
-
-### Read-Only Specialists (edit: deny)
-
-| Agent               | `edit` | `bash` | Role                |
-| ------------------- | ------ | ------ | ------------------- |
-| `Security-Engineer` | deny   | allow  | Security auditing   |
-| `Data-Analyst`      | deny   | allow  | Data analysis       |
-| `Nix-Expert`        | deny   | allow  | Nix guidance        |
-| `Linux-Expert`      | deny   | allow  | Linux guidance      |
-| `SysOp`             | deny   | allow  | Operations guidance |
-| `Researcher`          | deny   | deny   | Research and investigation |
-| `Prometheus`           | deny   | deny   | Plan Builder (built-in OMO agent) — pre-flight planning and task decomposition |
-
----
-
-## Step Discipline
-
-Sub-agents MUST execute EVERY prescribed step. No skipping. No self-authorisation. Permission chain: `User → Orchestrator → Sub-agent`.
-
----
-
-## Universal Skills (AUTO-LOAD)
-
-`pre-action`, `memory-keeper`, `skill-discovery`, `parallel-execution` — loaded on every `task()` call.
-
-## Knowledge Lookup Protocol
-
-**Before any investigation:** 1) `mcp_memory_search_nodes` 2) `mcp_vault-rag_query_vault` 3) Codebase/web as last resort.
-
-**After significant work:** capture via `mcp_memory_create_entities` or `mcp_memory_add_observations`.
-
-## KB Curator Auto-Trigger (NON-NEGOTIABLE)
-
-Fire KB Curator as a background task after ANY of these three categories. Do NOT wait to be asked.
-
-```typescript
-task(subagent_type="Knowledge Base Curator", run_in_background=true, load_skills=[], prompt="Sync: {what changed}")
+**Discovery:**
+```
+DISCOVERED: [what]
+CONTEXT: [where/how]
+IMPLICATION: [why matters]
+→ Store as memory entity
 ```
 
-### Mandatory trigger categories
-
-1. **Project or feature work** — Feature completion, task set done, project milestone reached. Document what was built, changed, or decided.
-2. **Exploration or investigation** — Research, codebase exploration, or investigation that produced new understanding. Document discoveries, patterns, and conclusions.
-3. **Agentic flow or config changes** — Any modification to agent files, skill files, commands, `AGENTS.md`, `oh-my-opencode.jsonc`, or OpenCode configuration.
-
-> Skipping KB Curator for these categories is a **blocking violation**.
-
----
-
-## Worktree Safety Rules
-
-Agents may work in git worktrees outside the main working directory.
-
-**Protected branches (NEVER modify without explicit user permission):**
-- `main` worktree
-- `next` worktree
-
-Before operating in ANY worktree, verify:
-1. Which worktree/branch you are in
-2. That it is NOT a protected branch (main, next) unless the user explicitly granted permission
-
-> Modifying a protected worktree without explicit permission is a **blocking violation**.
-
-## Skill Injection Limits
-
-- **Orchestrators:** `load_skills=[]` always.
-- **Subagents:** Maximum 3–4 task-relevant skills per `task()` call.
-- **On-demand:** Use `mcp_skill` tool mid-task instead of front-loading.
-- **Orchestrators only:** `agent-discovery` — only load on orchestrating agents (sisyphus, hephaestus, atlas, Tech-Lead). Never on workers or specialists.
-- **Prometheus only:** Thinking skills (`critical-thinking`, `epistemic-rigor`, `assumption-tracker`, `systems-thinker`, `scope-management`, `estimation`) — only load when delegating to `Prometheus`.
-
-### 🚫 Skill Content in Prompts (BLOCKING VIOLATION)
-
-- ❌ NEVER paste skill content (`<skill name="...">` XML blocks) into `task()` prompts.
-- ❌ NEVER inline skill markdown into the `prompt` field.
-- ✅ ALWAYS use `load_skills=["skill-name"]` — the plugin handles injection.
-- Applies to ALL `task()` calls including `explore`, `librarian`, and specialist agents.
+**Change:**
+```
+CHANGED: [what]
+FROM → TO: [behavior]
+REASON: [why]
+IMPACT: [affects]
+→ Store + update related entities
+```
 
 ---
 
-## Commit Rules
+## Token Cost Estimation (MANDATORY)
 
-1. New commits: write to `tmp/commit.txt`, run `make ai-commit FILE=tmp/commit.txt`
-2. Fixups: `git commit --fixup=<hash>` directly
-3. Before first commit: run `make check-compliance`
-4. **NEVER use raw `git commit -m` for new commits.**
+### Triggers
+Invoke at session start:
+```
+SESSION START:
+  Goal: [objective]
+  Complexity: [tier]
+  Duration: [estimate]
+  → Generate cost breakdown
+```
+
+### Breakdown Format
+```
+| Phase | Tokens | Notes |
+|-------|--------|-------|
+| Investigation | X | |
+| Implementation | Y | |
+| Verification | Z | |
+| Total | X+Y+Z | |
+```
+
+### Optimisation Workflow
+1. Estimate upfront (token-cost-estimation)
+2. Apply efficiency techniques (token-efficiency)
+3. Parallelise where possible (parallel-execution)
+4. Manage scope to budget (scope-management)
+5. Track and compare (memory-keeper)
+
+### Integration Skills
+- `estimation` - Complexity evaluation
+- `time-management` - Duration factors
+- `task-tracker` - Progress + complexity
+- `scope-management` - Resource identification
+- `token-efficiency` - Reduction techniques
+- `parallel-execution` - Efficiency metrics
 
 ---
 
-## Model Routing
+## Orchestration (MANDATORY)
 
-| Tier | When                           | Models            |
-| ---- | ------------------------------ | ----------------- |
-| T1   | Exploration, search            | gpt-5-mini, Haiku |
-| T2   | Implementation, tests, writing | gpt-5, Sonnet 4   |
-| T3   | Architecture, novel problems   | gpt-5.2, Opus 4.6 |
+### Delegation-First Principle
+**Orchestrators MUST delegate as soon as possible.**
 
-| Category                                            | Tier |
-| --------------------------------------------------- | ---- |
-| quick, unspecified-low                              | T1   |
-| deep, visual-engineering, writing, unspecified-high | T2   |
-| ultrabrain, artistry                                | T3   |
+When receiving a task:
+1. **Immediately identify** if task can be delegated to specialized agent
+2. **Delegate within first response** - don't gather context yourself
+3. **Only retain** coordination, not execution
+4. **Default to delegation** unless task is trivial (<2 min)
 
-**Pre-delegation health check (MANDATORY):** Call `provider-health(tier=X, recommend=true)` before delegating.
+**Why delegate early:**
+- Specialized agents have targeted skills loaded
+- Reduces token overhead in orchestrator
+- Enables parallel execution of sub-tasks
+- Maintains clear separation of concerns
+
+**Examples:**
+```
+❌ Orchestrator investigates codebase → then delegates
+✓ Orchestrator reads request → immediately delegates to explorer
+
+❌ Orchestrator starts implementing → gets stuck → delegates
+✓ Orchestrator identifies implementation task → delegates to senior-engineer
+
+❌ Orchestrator gathers requirements → plans → then delegates
+✓ Orchestrator delegates to appropriate agent with full context
+```
+
+### Execution
+1. User → /command
+2. Select agent
+3. Load always-active skills
+4. Evaluate context
+5. **Delegate to specialized agent if applicable**
+6. Load contextual skills (language/task/domain)
+7. Execute
+8. Store in memory
+
+### Progressive Disclosure
+- Load ONLY what's needed
+- Skills ≤5KB, vault for details
+- Never load all skills
+
+---
+
+## Memory & Knowledge (MANDATORY)
+
+### MCP Services
+1. **memory** - Session/project state, search before investigating
+2. **vault-rag** - Obsidian knowledge, query before duplicating
+
+### Discipline
+- Use skills for domain knowledge
+- Use MCP over manual lookups
+- Never duplicate knowledge
+- Search then investigate
+- Store all discoveries
+
+---
+
+## Parallel Execution (MANDATORY)
+
+### When to Parallel
+**Independent tasks** (no output dependencies, no shared state, order irrelevant):
+- Read multiple files
+- Run tests in different packages
+- Search directories
+- Multiple checks (lint/test/arch)
+
+**Dependent tasks** (MUST sequence):
+- Write → Read
+- Branch → Commit
+- Build → Test
+- Investigate → Fix → Verify
+
+### Patterns
+
+**1. Fan-Out Investigation**
+```
+ONE question → MANY agents → COMBINE
+```
+
+**2. Parallel Verification**
+```
+ONE change → MANY checks → GATHER
+```
+
+**3. Scatter-Gather Research**
+```
+ONE bug → MANY investigations → IDENTIFY root cause
+```
+
+### Execution Rule
+**MUST use single message with multiple Task calls:**
+
+```
+✗ Sequential: Task 1 → wait → Task 2 → wait
+✓ Parallel: Single message with Task 1, Task 2, Task 3, Task 4
+```
+
+---
+
+## Task Completion (MANDATORY)
+
+### Definition of Done
+See `task-completer` skill for full checklist.
+
+**Core requirements:**
+- Code compiles, tests pass, coverage ≥95%
+- No linter warnings, no TODOs
+- Code in correct layer, architecture passes
+- Happy/error/edge cases tested
+- Exports documented
+- No debug code, Boy Scout Rule applied
+- Changes committed
+- `make check-compliance` passes
+
+### Skip Reasons (MANDATORY)
+When skipping checklist items:
+```
+[SKIP] Item
+    SKIPPING: [what]
+    REASON: [why]
+    IMPACT: [consequences]
+```
+**NEVER silently skip.**
+
+### Task Tracking (MANDATORY)
+- Update checklist IMMEDIATELY after each step
+- Mark complete as you finish (NO batching)
+- ONE task in_progress at a time
+- Complete before starting new
+
+---
+
+## Agent Definition (MANDATORY)
+
+```yaml
+---
+description: [role]
+mode: subagent
+tools: {write: bool, edit: bool, bash: bool}
+permission:
+  skill: {"*": "allow"}
+---
+```
+
+---
+
+## Commit Rules (MANDATORY - NO EXCEPTIONS)
+
+**CRITICAL:** All commits MUST follow these rules:
+
+1. **NEVER use `git commit` directly**
+2. **ALWAYS use `/commit` command with MANDATORY AI attribution**
+3. **ALWAYS verify AI_AGENT and AI_MODEL environment variables are correct**
+4. **Format (NO EXCEPTIONS):**
+   ```bash
+   AI_AGENT="Opencode" AI_MODEL="Claude Opus 4.5" \
+     make ai-commit FILE=/tmp/commit.txt
+   ```
+
+**Why this is MANDATORY:**
+- Ensures proper attribution of AI-generated code
+- Maintains audit trail of which AI assisted
+- Required for legal and transparency compliance
+
+**If you use `git commit` directly, you have violated a critical rule.**
+
+---
+
+## Three Pillars (MANDATORY)
+
+1. **Always-Active Discipline** - pre-action, memory-keeper, search first
+2. **Parallel Execution** - Independent tasks in single message
+3. **Progressive Disclosure** - Load only what's needed
+
+**No exceptions.**
