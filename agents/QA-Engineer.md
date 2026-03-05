@@ -5,6 +5,7 @@ permission:
   skill:
     "*": "allow"
 default_skills:
+  - memory-keeper
   - bdd-workflow
   - bdd-best-practices
   - prove-correctness

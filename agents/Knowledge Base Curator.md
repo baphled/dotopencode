@@ -5,6 +5,7 @@ permission:
   skill:
     "*": "allow"
 default_skills:
+  - memory-keeper
   - obsidian-structure
   - obsidian-frontmatter
   - note-taking

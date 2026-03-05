@@ -5,6 +5,7 @@ permission:
   skill:
     "*": "allow"
 default_skills:
+  - memory-keeper
   - documentation-writing
   - british-english
   - proof-reader

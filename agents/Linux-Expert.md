@@ -5,6 +5,7 @@ permission:
   skill:
     "*": "allow"
 default_skills:
+  - memory-keeper
   - scripter
   - clean-code
 ---

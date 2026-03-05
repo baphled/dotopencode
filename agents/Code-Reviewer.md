@@ -5,6 +5,7 @@ permission:
   skill:
     "*": "allow"
 default_skills:
+  - memory-keeper
   - code-reviewer
   - clean-code
   - bdd-best-practices
