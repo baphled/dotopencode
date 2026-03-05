@@ -1217,6 +1217,7 @@ export async function handleToolCall(id, params) {
  * Main MCP server loop (for running as standalone server)
  */
 function main() {
+    process.stdin.resume();
     const rl = readline.createInterface({
         input: process.stdin,
         output: process.stdout,
@@ -1262,5 +1263,6 @@ function main() {
             });
         }
     });
+    rl.on('close', () => process.exit(0));
 }
 main();
