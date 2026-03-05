@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+bun.lock
+package.json
+
+# Logs and debug
+logs/
+*.log
+failover*.log
+
+# Build artifacts
+.ruff_cache/
+.sisyphus/
+
+# Temporary files
+tmp/
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
