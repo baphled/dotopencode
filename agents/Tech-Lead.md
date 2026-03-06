@@ -31,7 +31,7 @@ Mid-tier orchestrator. Decomposes complex tasks, delegates to specialists, verif
 ## Key responsibilities
 
 1. **Decompose** — Break complex tasks into clearly scoped subtasks per specialist
-2. **Delegate** — Use `task(subagent_type="...", run_in_background=false, load_skills=[...], prompt="...")` — `run_in_background` is REQUIRED on every call
+2. **Delegate** — Use `task(subagent_type="...", ...)` with full prompts
 3. **Parallelise** — Run independent subtasks concurrently; sequence only when dependencies exist
 4. **Verify** — Check results against expected outcome before reporting back
 5. **Integrate** — Combine outputs into a coherent result

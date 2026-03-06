@@ -44,8 +44,6 @@ Three situations ALWAYS require delegating to KB Curator before your task is con
 2. **Exploration or investigation findings** — When research, codebase exploration, or investigation produces new understanding. Document discoveries, patterns found, and conclusions reached.
 3. **Agentic flow or config changes** — Any modification to agent files, skill files, command files, `AGENTS.md`, `opencode.json`, or any OpenCode configuration. Delegate immediately after the change is verified.
 
-**MANDATORY**: `run_in_background` is REQUIRED on every `task()` call — use `false` for implementation tasks, `true` only for background/parallel work.
-
 Run KB Curator as a **fire-and-forget background task** so it does not block your work:
 
 ```typescript
