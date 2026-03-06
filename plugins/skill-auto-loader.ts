@@ -259,4 +259,5 @@ const SkillAutoLoaderPlugin: Plugin = async (_input) => {
   }
 }
 
+export { SkillAutoLoaderPlugin }
 export default SkillAutoLoaderPlugin

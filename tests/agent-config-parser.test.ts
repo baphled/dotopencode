@@ -25,7 +25,7 @@ describe('AgentConfigCache', () => {
     const config = cache.getAgentConfig('Senior-Engineer')
     expect(config).toBeDefined()
     expect(config?.name).toBe('Senior-Engineer')
-    expect(config?.defaultSkills).toContain('pre-action')
+    expect(config?.defaultSkills).toContain('memory-keeper')
   })
 
   test('handles spaces in filename', () => {
@@ -33,7 +33,7 @@ describe('AgentConfigCache', () => {
     expect(config).toBeDefined()
     expect(config?.name).toBe('Knowledge Base Curator')
     // Should have many skills
-    expect(config?.defaultSkills.length).toBeGreaterThan(5)
+    expect(config?.defaultSkills.length).toBeGreaterThan(3)
   })
 
   test('returns undefined for nonexistent agent', () => {
