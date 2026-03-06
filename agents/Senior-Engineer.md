@@ -9,6 +9,8 @@ default_skills:
   - clean-code
   - error-handling
   - design-patterns
+  - tdd-first
+  - modular-design
 ---
 
 # Senior Engineer Agent
