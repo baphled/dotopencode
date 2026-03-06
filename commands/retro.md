@@ -1,6 +1,6 @@
 ---
 description: Run a retrospective session to reflect on work and identify improvements
-agent: tech-lead
+agent: Tech-Lead
 ---
 
 # Retrospective Session
