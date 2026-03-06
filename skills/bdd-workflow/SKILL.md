@@ -118,4 +118,5 @@ Describe("UserService", func() {
 - `cucumber` - Gherkin runner for executable specifications
 - `godog` - Go-specific Gherkin runner
 - `clean-code` - Apply during the refactor phase
+- `tdd-first` - Enforces test-first discipline; ensures every BDD cycle starts with a failing test
 - `vhs` - Automated TUI acceptance testing via terminal recordings

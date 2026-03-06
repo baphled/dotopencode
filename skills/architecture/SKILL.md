@@ -111,3 +111,4 @@ intent/
 - `service-layer` - Orchestrating use cases in the service layer
 - `design-patterns` - Patterns that support architectural boundaries
 - `clean-code` - Code quality within each layer
+- `modular-design` - Unit-level composability and testability within each layer

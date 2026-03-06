@@ -101,3 +101,5 @@ func (s *Service) ProcessOrder(ctx context.Context, order *Order) error {
 - `refactor` - Systematic techniques for improving existing code
 - `code-reviewer` - Evaluate code against clean code standards
 - `design-patterns` - Patterns that emerge from clean code principles
+- `modular-design` - Testability and composability lens on clean code units
+- `tdd-first` - Enforces test-first discipline; clean-code applies during the refactor phase

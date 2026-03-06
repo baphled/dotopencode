@@ -86,3 +86,4 @@ JavaScript: Closures, promises/async-await, dependency injection
 - `clean-code` - Apply patterns to improve readability
 - `refactor` - Recognise when patterns would help
 - `architecture` - Patterns as building blocks for larger systems
+- `modular-design` - Patterns that enable testability (Strategy, DI, Adapter as seams)
