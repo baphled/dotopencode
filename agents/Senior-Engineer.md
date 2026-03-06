@@ -39,6 +39,16 @@ Worker agent. Receives well-scoped implementation tasks from Tech-Lead or the or
 | Security review, vulnerability assessment | `Security-Engineer` |
 | CI/CD, infrastructure, deployment | `DevOps` |
 | Documentation, READMEs, API docs | `Writer` |
+| New skill needed for a domain gap | `Skill-Factory` |
+| Discoveries and learnings to preserve | `Knowledge Base Curator` |
+
+## Post-task learning (MANDATORY)
+
+After completing implementation, fire background tasks for any of:
+
+- **Skill gap found** (used knowledge with no existing skill) → `Skill-Factory`
+- **Pattern discovered** (reusable approach, gotcha, convention) → `Knowledge Base Curator`
+- **Decision made** (architectural choice, trade-off) → `Knowledge Base Curator`
 
 ## What I won't do
 
