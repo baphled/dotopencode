@@ -305,3 +305,41 @@ get_user_agents() {
 @test "config: oh-my-opencode.jsonc is not empty" {
     [[ -s "${JSONC_FILE}" ]]
 }
+
+# =============================================================================
+# TDD Enforcement Tests
+# =============================================================================
+
+@test "tdd: tdd-first skill directory exists" {
+    dir_exists "${SKILLS_DIR}/tdd-first"
+}
+
+@test "tdd: tdd-first SKILL.md exists and has content" {
+    [[ -f "${SKILLS_DIR}/tdd-first/SKILL.md" ]]
+    [[ $(wc -l < "${SKILLS_DIR}/tdd-first/SKILL.md") -gt 20 ]]
+}
+
+@test "tdd: modular-design skill directory exists" {
+    dir_exists "${SKILLS_DIR}/modular-design"
+}
+
+@test "tdd: modular-design SKILL.md exists and has content" {
+    [[ -f "${SKILLS_DIR}/modular-design/SKILL.md" ]]
+    [[ $(wc -l < "${SKILLS_DIR}/modular-design/SKILL.md") -gt 20 ]]
+}
+
+@test "tdd: sisyphus-junior prompt_append contains TDD enforcement block" {
+    grep -q "TDD" "${JSONC_FILE}"
+}
+
+@test "tdd: sisyphus-junior prompt_append contains testability test instruction" {
+    grep -q "testability test" "${JSONC_FILE}"
+}
+
+@test "tdd: Senior-Engineer default_skills contains tdd-first" {
+    grep -q "tdd-first" "${CONFIG_DIR}/agents/Senior-Engineer.md"
+}
+
+@test "tdd: Senior-Engineer default_skills contains modular-design" {
+    grep -q "modular-design" "${CONFIG_DIR}/agents/Senior-Engineer.md"
+}

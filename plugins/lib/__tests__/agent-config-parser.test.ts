@@ -374,7 +374,7 @@ default_skills:
       const config = cache.getAgentConfig('Senior-Engineer')
 
       expect(config).toBeDefined()
-      expect(config?.defaultSkills).toEqual(['clean-code', 'error-handling', 'design-patterns'])
+      expect(config?.defaultSkills).toEqual(['memory-keeper', 'clean-code', 'error-handling', 'design-patterns', 'tdd-first', 'modular-design'])
     })
 
     it('parses QA-Engineer with correct default_skills', () => {
@@ -382,6 +382,7 @@ default_skills:
 
       expect(config).toBeDefined()
       expect(config?.defaultSkills).toEqual([
+        'memory-keeper',
         'bdd-workflow',
         'bdd-best-practices',
         'prove-correctness',
@@ -398,6 +399,16 @@ default_skills:
       const config = cache.getAgentConfig('QA-Engineer')
 
       expect(config?.description).toBeTruthy()
+    })
+
+    it('Senior-Engineer default_skills includes tdd-first', () => {
+      const config = cache.getAgentConfig('Senior-Engineer')
+      expect(config?.defaultSkills).toContain('tdd-first')
+    })
+
+    it('Senior-Engineer default_skills includes modular-design', () => {
+      const config = cache.getAgentConfig('Senior-Engineer')
+      expect(config?.defaultSkills).toContain('modular-design')
     })
   })
 })
