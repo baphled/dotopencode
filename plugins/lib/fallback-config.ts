@@ -70,7 +70,6 @@ export function getFallbackChain(tier: string): ProviderEntry[] {
       { provider: 'ollama', model: 'phi4', tier: 'T0', supportsTools: false },
     ],
     T2: [
-      { provider: 'github-copilot', model: 'gpt-5', tier: 'T2' },
       { provider: 'github-copilot', model: 'claude-sonnet-4-0', tier: 'T2' },
       { provider: 'github-copilot', model: 'gemini-2.5-pro', tier: 'T2' },
       { provider: 'github-copilot', model: 'gpt-4.1', tier: 'T2' },
@@ -80,6 +79,7 @@ export function getFallbackChain(tier: string): ProviderEntry[] {
       { provider: 'github-copilot', model: 'gemini-3-pro-preview', tier: 'T2' },
       { provider: 'anthropic', model: 'claude-sonnet-4-0', tier: 'T2' },
       { provider: 'opencode', model: 'big-pickle', tier: 'T2' },
+      { provider: 'github-copilot', model: 'gpt-5', tier: 'T2' },
       { provider: 'ollama-cloud', model: 'llama3.2-13b', tier: 'T2' },
       { provider: 'ollama', model: 'llama3.2:1b', tier: 'T0', supportsTools: false }
     ],

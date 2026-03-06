@@ -33,7 +33,7 @@
     }
   },
   "categories": {
-    "deep": { "model": "github-copilot/gpt-5" },
+    "deep": { "model": "github-copilot/gpt-4.1" },
     "ultrabrain": { "model": "github-copilot/gpt-5.2-codex" },
     "visual-engineering": { "model": "github-copilot/gemini-3-pro-preview" },
     "artistry": { "model": "github-copilot/gemini-3-pro-preview" }

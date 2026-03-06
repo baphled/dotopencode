@@ -187,7 +187,7 @@ Hybrid approach combining git-master planning + make ai-commit execution:
 Three-tier system optimized for task complexity:
 
 - **T1** (gpt-5-mini, Haiku) - Exploration, search
-- **T2** (gpt-5, Sonnet 4) - Implementation, tests
+- **T2** (gpt-4.1, Sonnet 4) - Implementation, tests
 - **T3** (gpt-5.2, Opus 4.6) - Architecture, novel problems
 
 ## Development
