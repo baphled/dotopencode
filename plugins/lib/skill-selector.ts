@@ -70,11 +70,12 @@ export function selectSkills(
 
   // Edge case: session continuation - skip Tier 2 and Tier 3 if configured
   if (input.sessionId && config.skip_on_session_continue) {
-    // Skip auto-injection entirely, preserve existing skills only
-    const allSkills = new Set<string>(input.existingSkills)
+    // Preserve baseline skills + existing skills; skip category/keyword injection
+    const allSkills = new Set<string>([...config.baseline_skills, ...input.existingSkills])
+    const baselineSources = config.baseline_skills.map(skill => ({ skill, source: 'baseline' as const }))
     return {
       skills: Array.from(allSkills),
-      sources: []
+      sources: baselineSources,
     }
   }
 

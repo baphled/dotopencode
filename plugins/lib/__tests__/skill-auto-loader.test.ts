@@ -117,7 +117,7 @@ describe('skill-auto-loader — real config integration', () => {
   })
 
   describe("category 'writing' with prompt containing 'document the api'", () => {
-    it('returns only baseline skills when writing category mapping is empty', () => {
+    it('includes baseline and writing category skills', () => {
       const input: SkillSelectionInput = {
         category: 'writing',
         existingSkills: [],
@@ -125,14 +125,15 @@ describe('skill-auto-loader — real config integration', () => {
       }
       const result = selectSkills(input, realConfig)
 
-      // With empty category_mappings and keyword_patterns, only baseline skills returned
-      expect(result.skills).toHaveLength(BASELINE.length)
+      // Baseline skills always present
       for (const skill of BASELINE) {
         expect(result.skills).toContain(skill)
       }
+      // Writing category skills also present
+      expect(result.skills).toContain('british-english')
     })
 
-    it('does not include documentation-writing since keyword_patterns is empty', () => {
+    it('includes documentation-writing from writing category mapping', () => {
       const input: SkillSelectionInput = {
         category: 'writing',
         existingSkills: [],
@@ -140,12 +141,12 @@ describe('skill-auto-loader — real config integration', () => {
       }
       const result = selectSkills(input, realConfig)
 
-      expect(result.skills).not.toContain('documentation-writing')
+      expect(result.skills).toContain('documentation-writing')
     })
   })
 
   describe('session continuation', () => {
-    it('returns only existing skills when session_id is provided and skip_on_session_continue is true', () => {
+    it('returns baseline skills when session_id is provided and skip_on_session_continue is true', () => {
       const input: SkillSelectionInput = {
         category: 'deep',
         existingSkills: [],
@@ -154,12 +155,14 @@ describe('skill-auto-loader — real config integration', () => {
       }
       const result = selectSkills(input, realConfig)
 
-      // Implementation returns only existingSkills during session continuation
-      expect(result.skills).toHaveLength(0)
-      expect(result.sources).toHaveLength(0)
+      // Baseline skills always included even on session continuation
+      expect(result.skills).toContain('pre-action')
+      expect(result.skills).toContain('memory-keeper')
+      // No category/keyword skills
+      expect(result.sources.filter(s => s.source !== 'baseline')).toHaveLength(0)
     })
 
-    it('returns empty sources when session_id is provided and skip_on_session_continue is true', () => {
+    it('returns only baseline sources when session_id is provided and skip_on_session_continue is true', () => {
       const input: SkillSelectionInput = {
         category: 'deep',
         existingSkills: [],
@@ -167,7 +170,8 @@ describe('skill-auto-loader — real config integration', () => {
       }
       const result = selectSkills(input, realConfig)
 
-      expect(result.sources).toHaveLength(0)
+      // Only baseline sources returned on session continuation
+      expect(result.sources.every(s => s.source === 'baseline')).toBe(true)
     })
   })
 
@@ -190,7 +194,7 @@ describe('skill-auto-loader — real config integration', () => {
       const result = selectSkills(input, realConfig)
 
       expect(result.skills).toContain('custom-skill')
-      expect(result.skills).toContain('skill-discovery')
+      expect(result.skills).toContain('pre-action')
     })
   })
 
