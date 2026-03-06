@@ -180,6 +180,12 @@ const SkillAutoLoaderPlugin: Plugin = async (_input) => {
       // Extract args from output
       const args = output.args as Record<string, unknown>
 
+      // Ensure run_in_background is always set — default to false when omitted.
+      // Models frequently omit this required parameter, causing task() to abort.
+      if (args.run_in_background === undefined || args.run_in_background === null) {
+        args.run_in_background = false
+      }
+
       // Extract category/subagent_type for skill selection
       const category = args.category as string | undefined
       let subagentType = (args.subagent_type ?? args.subagentType) as string | undefined
