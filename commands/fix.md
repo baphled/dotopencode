@@ -1,6 +1,6 @@
 ---
 description: Fix a bug following TDD with regression test
-agent: senior-engineer
+agent: Senior-Engineer
 ---
 
 # Fix Bug

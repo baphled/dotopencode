@@ -1,6 +1,6 @@
 ---
 description: Create a bug report for an issue
-agent: senior-engineer
+agent: Senior-Engineer
 ---
 
 # Create Bug Report

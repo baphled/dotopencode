@@ -1,6 +1,6 @@
 ---
 description: Create and run benchmarks to measure code performance
-agent: senior-engineer
+agent: Senior-Engineer
 ---
 
 # Performance Benchmarking

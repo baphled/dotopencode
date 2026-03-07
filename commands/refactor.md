@@ -1,6 +1,6 @@
 ---
 description: Refactor code following clean code and Boy Scout Rule
-agent: senior-engineer
+agent: Senior-Engineer
 ---
 
 # Safe Refactoring

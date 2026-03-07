@@ -1,6 +1,6 @@
 ---
 description: Create a development task with acceptance criteria
-agent: senior-engineer
+agent: Senior-Engineer
 ---
 
 # Create Development Task

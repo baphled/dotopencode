@@ -1,6 +1,6 @@
 ---
 description: Prepare and create a properly attributed commit
-agent: senior-engineer
+agent: Senior-Engineer
 ---
 
 # Create AI-Attributed Commit

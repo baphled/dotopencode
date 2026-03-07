@@ -1,6 +1,6 @@
 ---
 description: Check PR status with interactive options for next actions
-agent: senior-engineer
+agent: Senior-Engineer
 ---
 
 # Check PR Status

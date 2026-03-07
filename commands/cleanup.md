@@ -1,6 +1,6 @@
 ---
 description: Clean up code applying Boy Scout Rule
-agent: senior-engineer
+agent: Senior-Engineer
 ---
 
 # Code Cleanup

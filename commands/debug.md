@@ -1,6 +1,6 @@
 ---
 description: Debugging workflow - diagnose and fix issues with rules enforcement
-agent: senior-engineer
+agent: Senior-Engineer
 ---
 
 # Debug

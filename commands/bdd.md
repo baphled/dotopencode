@@ -1,6 +1,6 @@
 ---
 description: Develop a feature using BDD workflow - scenario first, then implementation
-agent: senior-engineer
+agent: Senior-Engineer
 ---
 
 # BDD Feature Development

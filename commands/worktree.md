@@ -1,6 +1,6 @@
 ---
 description: Manage Git worktrees for parallel development
-agent: senior-engineer
+agent: Senior-Engineer
 ---
 
 # Git Worktree Operations

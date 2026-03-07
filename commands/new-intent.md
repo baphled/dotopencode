@@ -1,6 +1,6 @@
 ---
 description: Create a new intent with proper architecture
-agent: senior-engineer
+agent: Senior-Engineer
 ---
 
 # Create New Intent

@@ -1,6 +1,6 @@
 ---
 description: Implement a feature following TDD and clean code principles
-agent: senior-engineer
+agent: Senior-Engineer
 ---
 
 # Implement Feature

@@ -1,6 +1,6 @@
 ---
 description: Initialise a long-running project harness for multi-session agent work
-agent: senior-engineer
+agent: Senior-Engineer
 ---
 
 # Initialise Long-Running Project

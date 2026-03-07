@@ -1,6 +1,6 @@
 ---
 description: Create a pull request targeting next branch
-agent: senior-engineer
+agent: Senior-Engineer
 ---
 
 # Create Pull Request

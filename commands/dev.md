@@ -1,6 +1,6 @@
 ---
 description: Development task workflow - write code with TDD and core rules
-agent: senior-engineer
+agent: Senior-Engineer
 ---
 
 # Development Task

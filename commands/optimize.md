@@ -1,6 +1,6 @@
 ---
 description: Optimize code performance using profiling and benchmarking
-agent: senior-engineer
+agent: Senior-Engineer
 ---
 
 # Performance Optimization

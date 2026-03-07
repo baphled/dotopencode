@@ -1,6 +1,6 @@
 ---
 description: Create a new skill, command, or agent with full integration into all workflows and documentation
-agent: senior-engineer
+agent: Senior-Engineer
 ---
 
 # Create New Skill, Command, or Agent

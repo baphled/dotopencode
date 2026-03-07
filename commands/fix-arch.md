@@ -1,6 +1,6 @@
 ---
 description: Fix architecture violations detected by check-compliance
-agent: senior-engineer
+agent: Senior-Engineer
 ---
 
 # Fix Architecture Violations
