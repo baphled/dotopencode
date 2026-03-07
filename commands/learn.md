@@ -1,6 +1,6 @@
 ---
 description: Capture session learnings, update memory graph and knowledge base
-agent: knowledge base curator
+agent: Knowledge Base Curator
 ---
 
 # Session Learning Capture
