@@ -1,6 +1,6 @@
 ---
 description: Evaluate options and make a technical decision with rigorous analysis
-agent: tech-lead
+agent: Tech-Lead
 ---
 
 # Decision Analysis

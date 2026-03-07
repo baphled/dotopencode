@@ -1,6 +1,6 @@
 ---
 description: Analyze system impacts and interconnections for a change
-agent: tech-lead
+agent: Tech-Lead
 ---
 
 # Code Analysis

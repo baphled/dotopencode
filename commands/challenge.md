@@ -1,6 +1,6 @@
 ---
 description: Challenge a solution or idea to find weaknesses before implementation
-agent: tech-lead
+agent: Tech-Lead
 ---
 
 # Challenge Design Decision

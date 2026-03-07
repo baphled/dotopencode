@@ -1,6 +1,6 @@
 ---
 description: Identify and document technical debt
-agent: tech-lead
+agent: Tech-Lead
 ---
 
 # Track Technical Debt
