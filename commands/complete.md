@@ -1,6 +1,6 @@
 ---
 description: Verify a task is truly complete with no loose ends
-agent: task-completer
+agent: Senior-Engineer
 ---
 
 # Complete Task Verification

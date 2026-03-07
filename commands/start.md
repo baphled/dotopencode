@@ -1,6 +1,6 @@
 ---
 description: Start a new development session with context-aware options
-agent: session-manager
+agent: Senior-Engineer
 ---
 
 # Start Development Session

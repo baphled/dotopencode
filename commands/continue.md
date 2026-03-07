@@ -1,6 +1,6 @@
 ---
 description: Alias for /sessions - list and switch between sessions
-agent: session-manager
+agent: Senior-Engineer
 ---
 
 # Continue Session

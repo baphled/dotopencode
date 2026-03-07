@@ -1,6 +1,6 @@
 ---
 description: Continuously monitor PR and handle tasks until cancelled
-agent: pr-monitor
+agent: Senior-Engineer
 ---
 
 # Poll PR for Updates
