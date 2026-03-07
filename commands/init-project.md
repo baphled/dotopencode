@@ -1,6 +1,6 @@
 ---
 description: Initialize a new project with all essential configuration files
-agent: sysop
+agent: SysOp
 ---
 
 # Initialize New Project

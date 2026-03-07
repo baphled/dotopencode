@@ -1,6 +1,6 @@
 ---
 description: Initialize a new project with complete automation setup
-agent: sysop
+agent: SysOp
 ---
 
 # Create Project Automation Skill

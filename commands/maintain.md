@@ -1,6 +1,6 @@
 ---
 description: Run housekeeping and maintenance tasks on the codebase
-agent: sysop
+agent: SysOp
 ---
 
 # Maintenance Tasks

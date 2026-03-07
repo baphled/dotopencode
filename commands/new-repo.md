@@ -1,6 +1,6 @@
 ---
 description: Create a new repository with proper patterns
-agent: sysop
+agent: SysOp
 ---
 
 # Create New Repository

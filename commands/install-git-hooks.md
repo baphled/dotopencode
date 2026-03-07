@@ -1,6 +1,6 @@
 ---
 description: Install and configure git hooks for AI attribution and validation
-agent: sysop
+agent: SysOp
 ---
 
 # Setup Git Hooks
