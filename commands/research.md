@@ -1,6 +1,6 @@
 ---
 description: Research and understand a codebase area, pattern, or technology
-agent: data-analyst
+agent: Data-Analyst
 ---
 
 # Technical Research and Investigation

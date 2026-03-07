@@ -1,6 +1,6 @@
 ---
 description: Run security audit on code
-agent: security-engineer
+agent: Security-Engineer
 ---
 
 # Security Audit

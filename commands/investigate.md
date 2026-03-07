@@ -1,6 +1,6 @@
 ---
 description: Investigate a codebase or project producing structured Obsidian documentation
-agent: data-analyst
+agent: Data-Analyst
 ---
 
 # Investigate Project

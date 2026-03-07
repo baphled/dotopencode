@@ -1,6 +1,6 @@
 ---
 description: Create a new Zettelkasten note in the Obsidian vault
-agent: writer
+agent: Writer
 ---
 
 # Create Zettelkasten Note
