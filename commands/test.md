@@ -1,6 +1,6 @@
 ---
 description: Testing workflow - write and debug tests with TDD and BDD
-agent: qa-engineer
+agent: QA-Engineer
 ---
 
 # Testing Workflow

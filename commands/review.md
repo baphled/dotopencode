@@ -1,6 +1,6 @@
 ---
 description: Code review workflow - enforce rules and quality before merge
-agent: qa-engineer
+agent: QA-Engineer
 ---
 
 # Code Review

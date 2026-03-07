@@ -1,6 +1,6 @@
 ---
 description: Generate merge readiness summary for current PR
-agent: qa-engineer
+agent: QA-Engineer
 ---
 
 # PR Merge Readiness Summary

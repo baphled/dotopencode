@@ -1,6 +1,6 @@
 ---
 description: Run comprehensive project compliance checks
-agent: qa-engineer
+agent: QA-Engineer
 ---
 
 # Check Compliance

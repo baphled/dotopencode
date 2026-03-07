@@ -1,6 +1,6 @@
 ---
 description: Quality Assurance workflow - verify, find gaps, capture unintended behaviour
-agent: qa-engineer
+agent: QA-Engineer
 ---
 
 # Quality Assurance

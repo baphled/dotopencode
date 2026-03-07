@@ -1,6 +1,6 @@
 ---
 description: Run comprehensive compliance and quality checks
-agent: qa-engineer
+agent: QA-Engineer
 ---
 
 # Compliance and Quality Checks
